@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+:root {
+  font-family:
+    "Plus Jakarta Sans", Outfit, Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e293b;
+  background: #dbeafe;
+  --luv-bg: #dbeafe;
+  --luv-surface: rgba(239, 246, 255, 0.88);
+  --luv-border: rgba(59, 130, 246, 0.32);
+  --luv-text: #1e293b;
+  --luv-muted: #64748b;
+  --luv-accent: #58a6ff;
+  --luv-accent-2: #7c3aed;
+  --luv-accent-soft: rgba(88, 166, 255, 0.16);
+  --luv-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  transition:
+    background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.42), transparent 30%),
+    radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.35), transparent 28%),
+    radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.28), transparent 30%),
+    linear-gradient(135deg, #dbeafe 0%, #bfdbfe 45%, #c7d2fe 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(88, 166, 255, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--luv-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 10px;
+  border: 2px solid var(--luv-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #58a6ff;
+}
+
+.luv-shell {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(37, 99, 235, 0.42), transparent 32%),
+    radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.34), transparent 28%),
+    radial-gradient(circle at 52% 92%, rgba(59, 130, 246, 0.28), transparent 34%),
+    linear-gradient(135deg, #dbeafe 0%, #bfdbfe 48%, #c7d2fe 100%) !important;
+  color: var(--luv-text) !important;
+}
+
+.luv-card {
+  background: var(--luv-surface) !important;
+  border: 1px solid var(--luv-border) !important;
+  border-radius: var(--luv-radius) !important;
+  box-shadow: none !important;
+  color: var(--luv-text) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+.luv-card-active {
+  box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.35), 0 0 28px rgba(88, 166, 255, 0.14) !important;
+}
+
+.luv-input {
+  background: #0d1117 !important;
+  border: 1px solid var(--luv-border) !important;
+  border-radius: var(--luv-radius) !important;
+  color: var(--luv-text) !important;
+}
+
+.luv-input:focus {
+  outline: none !important;
+  border-color: var(--luv-accent) !important;
+  box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.65), 0 0 22px rgba(88, 166, 255, 0.18) !important;
+}
+
+.luv-table-row:nth-child(even) {
+  background: rgba(13, 17, 23, 0.72) !important;
+}
+
+.luv-table-row:nth-child(odd) {
+  background: rgba(22, 27, 34, 0.86) !important;
+}
+
+.luv-accent {
+  color: var(--luv-accent) !important;
+}
+
+.student-accent-bg {
+  background: linear-gradient(135deg, var(--luv-accent), var(--luv-accent-2)) !important;
+}
+
+.student-accent-text {
+  color: var(--luv-accent) !important;
+}
+
+.student-accent-border {
+  border-color: color-mix(in srgb, var(--luv-accent) 45%, transparent) !important;
+}
+
+.student-accent-glow {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--luv-accent) 35%, transparent),
+    0 0 28px color-mix(in srgb, var(--luv-accent) 18%, transparent) !important;
+}
+
+.premium-aurora {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.28), transparent 28%),
+    radial-gradient(circle at 78% 12%, rgba(124, 58, 237, 0.24), transparent 30%),
+    radial-gradient(circle at 48% 78%, rgba(14, 165, 233, 0.18), transparent 26%);
+  filter: blur(18px);
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.particle-field {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.75) 0 1px, transparent 1px),
+    radial-gradient(circle, rgba(96, 165, 250, 0.55) 0 1px, transparent 1px);
+  background-position: 0 0, 36px 54px;
+  background-size: 92px 92px, 128px 128px;
+  opacity: 0.28;
+  animation: particles-float 28s linear infinite;
+}
+
+.tech-orb {
+  position: relative;
+  width: min(28rem, 72vw);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.08) 18%, transparent 34%),
+    radial-gradient(circle at 50% 52%, rgba(37, 99, 235, 0.34), rgba(124, 58, 237, 0.18) 48%, rgba(15, 23, 42, 0.08) 70%);
+  box-shadow:
+    0 0 80px rgba(37, 99, 235, 0.28),
+    inset 0 0 70px rgba(255, 255, 255, 0.12);
+  animation: orb-float 7s ease-in-out infinite;
+}
+
+.tech-orb::before,
+.tech-orb::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 9999px;
+  border: 1px solid rgba(191, 219, 254, 0.38);
+  transform: rotateX(62deg) rotateZ(12deg);
+  animation: orb-spin 14s linear infinite;
+}
+
+.tech-orb::after {
+  inset: 22%;
+  border-color: rgba(167, 139, 250, 0.44);
+  animation-duration: 10s;
+  animation-direction: reverse;
+}
+
+.smooth-reveal {
+  animation: smooth-reveal 0.7s ease both;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+}
+
+@keyframes particles-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-128px, -92px, 0);
+  }
+}
+
+@keyframes orb-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-18px) scale(1.025);
+  }
+}
+
+@keyframes orb-spin {
+  to {
+    transform: rotateX(62deg) rotateZ(372deg);
+  }
+}
+
+@keyframes smooth-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
